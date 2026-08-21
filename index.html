@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA RELOJERIA SUIZA DE ALTA GAMA MORAN</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo3d"><i></i></div>
+            <center>
+                <div>Autor <span></span><small>Lic. en Informatica: Eleuterio Moran Alvarado, 3241-4565</small>
+                    <img src="LOGO_MORAN.jpeg" alt="" height="150px" width="150px">
+                </div>
+            </center>
+        </div>
+        <nav>
+            <button class="menuBtn" onclick="toggleMenu()">☰ Menú</button>
+            <div class="dropdown" id="dropdown">
+                <button onclick="go('inicio')">🏠 Inicio / Dashboard</button>
+                <button onclick="go('clientes')">👥 Clientes</button>
+                <button onclick="go('herramientas')">🏋️ Relojes</button>
+                <button onclick="go('membresias')">💳 Membresías</button>
+                <button onclick="go('entrenamientos')">📋 Cotizacion</button>
+                <button onclick="go('reportes')">📊 Reportes</button>
+                <button onclick="go('perfil')">👤 Perfil</button>
+                <button onclick="backup()">💾 Exportar datos</button>
+                <button onclick="document.getElementById('importFile').click()">📥 Importar datos</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div>
+                <div class="muted">SISTEMA RELOJERIA MORAN</div>
+                <h1>Tu Relojeria<br><span style="color:var(--accent)">de Alta Gama</span></h1>
+                <p>Administra clientes, membresías, herramientas y entrenamientos desde un solo sitio. Los registros se
+                    guardan en <b>LocalStorage</b>, sin necesidad de servidor.</p>
+                <div class="actions">
+                    <button class="btn primary" onclick="go('clientes')">➕ Registrar cliente</button>
+                    <button class="btn" onclick="go('herramientas')">🏋️ Registrar herramienta</button>
+                    <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+                </div>
+            </div>
+            <div class="scene">
+                <div class="card3d">
+                    <div class="face">
+                        <img class="profilePhoto" id="heroPhoto" alt="Perfil principal">
+                        <h2>Administrador</h2>
+                        <div class="role">PERFIL PRINCIPAL</div>
+                        <div class="stats">
+                            <div class="stat"><b id="cStat">0</b><small>Clientes</small></div>
+                            <div class="stat"><b id="mStat">0</b><small>Membresías</small></div>
+                            <div class="stat"><b id="tStat">0</b><small>Equipos</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <div class="sectionTitle">
+                <h2>⚡ Dashboard</h2><span class="muted">Datos guardados automáticamente</span>
+            </div>
+            <div class="grid">
+                <div class="panel">
+                    <div class="muted">Clientes registrados</div>
+                    <div class="metric" id="dashClients">0</div>
+                </div>
+                <div class="panel">
+                    <div class="muted">Membresías</div>
+                    <div class="metric" id="dashMemberships">0</div>
+                </div>
+                <div class="panel">
+                    <div class="muted">Relojes / Suizos</div>
+                    <div class="metric" id="dashTools">0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clientes">
+            <div class="sectionTitle">
+                <h2>👥 Clientes</h2>
+            </div>
+            <div class="panel">
+                <form id="clientForm">
+                    <input type="hidden" id="clientId">
+                    <div><label>Nombre completo<input id="clientName" required></label></div>
+                    <div><label>Teléfono<input id="clientPhone"></label></div>
+                    <div><label>Edad<input id="clientAge" type="number" min="1"></label></div>
+                    <div><label>Tipo de membresía<select id="clientPlan">
+                                <option>Mensual</option>
+                                <option>Trimestral</option>
+                                <option>Semestral</option>
+                                <option>Contado</option>
+                            </select></label></div>
+                    <div class="full"><label>Foto del cliente<input id="clientPhoto" type="file"
+                                accept="image/*"></label></div>
+                    <div class="full"><label>Objetivo / observaciones<textarea id="clientNotes"></textarea></label>
+                    </div>
+                    <div class="full actions"><button class="btn primary" type="submit">💾 Guardar
+                            cliente</button><button class="btn" type="button" onclick="clearClient()">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="panel" style="margin-top:15px">
+                <div class="toolbar"><input id="clientSearch" placeholder="🔎 Buscar cliente..."
+                        oninput="renderClients()"><button class="btn mini" onclick="clearClients()">🗑️ Borrar
+                        todos</button></div>
+                <div class="list" id="clientList"></div>
+            </div>
+        </section>
+
+        <section id="herramientas">
+            <div class="sectionTitle">
+                <h2>🏋️ Relojes Suizos</h2>
+            </div>
+            <div class="panel">
+                <form id="toolForm">
+                    <input type="hidden" id="toolId">
+                    <div><label>Nombre del equipo<input id="toolName" required
+                                placeholder="Reloj Suizo Shaphire"></label></div>
+                    <div><label>Categoría<input id="toolCategory" placeholder="Alta Gama, Media Gama"></label></div>
+                    <div><label>Estado<select id="toolStatus">
+                                <option>Excelente</option>
+                                <option>Bueno</option>
+                                <option>Requiere Cotizar</option>
+                                <option>Fuera de servicio</option>
+                            </select></label></div>
+                    <div><label>Fecha de adquisición<input id="toolDate" type="date"></label></div>
+                    <div class="full"><label>Imagen del Reloj<input id="toolPhoto" type="file" accept="image/*"></label>
+                    </div>
+                    <div class="full"><label>Notas<textarea id="toolNotes"></textarea></label></div>
+                    <div class="full actions"><button class="btn primary" type="submit">💾 Guardar
+                            equipo</button><button class="btn" type="button" onclick="clearTool()">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+            <div class="panel" style="margin-top:15px">
+                <div class="list" id="toolList"></div>
+            </div>
+        </section>
+
+        <section id="membresias">
+            <div class="sectionTitle">
+                <h2>💳 Membresías</h2>
+            </div>
+            <div class="panel">
+                <form id="membershipForm">
+                    <div><label>Cliente<input id="memClient" required></label></div>
+                    <div><label>Plan<select id="memPlan">
+                                <option>Mensual</option>
+                                <option>Dos Pagos</option>
+                                <option>Tres Pagos</option>
+                                <option>Contado</option>
+                            </select></label></div>
+                    <div><label>Monto<input id="memAmount" type="number" step="0.01"></label></div>
+                    <div><label>Fecha de inicio<input id="memStart" type="date"></label></div>
+                    <div><label>Fecha de vencimiento<input id="memEnd" type="date"></label></div>
+                    <div><label>Estado<select id="memStatus">
+                                <option>Activa</option>
+                                <option>Vencida</option>
+                                <option>Pendiente</option>
+                            </select></label></div>
+                    <div class="full actions"><button class="btn primary" type="submit">➕ Registrar membresía</button>
+                    </div>
+                </form>
+            </div>
+            <div class="panel" style="margin-top:15px">
+                <div class="list" id="memList"></div>
+            </div>
+        </section>
+
+        <section id="entrenamientos">
+            <div class="sectionTitle">
+                <h2>📋 Cotizacion</h2>
+            </div>
+            <div class="panel">
+                <form id="workoutForm">
+                    <div><label>Cliente<input id="workClient" required></label></div>
+                    <div><label>Vendedor<input id="workCoach"></label></div>
+                    <div class="full"><label>Rutina / Cotizacion<textarea id="workRoutine"
+                                placeholder="Ej.: Relojes Automaticos Cronografos"></textarea></label></div>
+                    <div class="full"><label>Observaciones<textarea id="workNotes"></textarea></label></div>
+                    <div class="full actions"><button class="btn primary" type="submit">💾 Guardar
+                            entrenamiento</button></div>
+                </form>
+
+            </div>
+
+            <div class="panel" style="margin-top:15px">
+                <div class="list" id="workList"></div>
+            </div>
+        </section>
+
+        <section id="reportes">
+            <div class="sectionTitle">
+                <h2>📊 Reportes</h2><button class="btn" onclick="window.print()">🖨️ Imprimir reporte</button>
+            </div>
+            <div class="grid">
+                <div class="panel">
+                    <h3>Clientes</h3>
+                    <p class="muted">Total registrados</p>
+                    <div class="metric" id="rClients">0</div>
+                </div>
+                <div class="panel">
+                    <h3>Relojes</h3>
+                    <p class="muted">Total registrados</p>
+                    <div class="metric" id="rTools">0</div>
+                </div>
+                <div class="panel">
+                    <h3>Membresías activas</h3>
+                    <p class="muted">Estado actual</p>
+                    <div class="metric" id="rActive">0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="perfil">
+            <div class="sectionTitle">
+                <h2>👤 Perfil principal</h2>
+            </div>
+            <div class="panel">
+                <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">
+                    <img id="profilePreview" class="profilePhoto" style="margin:0;width:180px;height:180px"
+                        alt="Foto de perfil">
+                    <div style="flex:1;min-width:240px">
+                        <h2>Administrador de La Relojeria</h2>
+                        <p class="muted">Esta foto se utiliza en la tarjeta 3D principal. Puedes reemplazarla cuando
+                            quieras.</p>
+                        <label>Subir nueva foto<input id="profileUpload" type="file" accept="image/*"></label>
+                        <div class="actions"><button class="btn danger" onclick="resetProfile()">Restaurar foto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer> Sistema HTML5 · Base de datos LocalStorage · Diseñado para celular, tablet y PC, correo:
+        desarrolladorwebema@gmail,com</footer>
+    <div id="toast" class="toast"></div>
+    <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)">
+
+    <script>
+        const DEFAULT_PHOTO = "data:image/jpeg;base64,REPLACE_IMAGE";
+        const KEY = "gym3dpro_v1";
+        let db = JSON.parse(localStorage.getItem(KEY) || 'null') || { clients: [], tools: [], memberships: [], workouts: [], profile: DEFAULT_PHOTO };
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(db)); renderAll(); toast("Datos guardados correctamente"); }
+        function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
+        function toast(t) { let x = document.getElementById('toast'); x.textContent = t; x.classList.add('show'); setTimeout(() => x.classList.remove('show'), 1800) }
+        function toggleMenu() { document.getElementById('dropdown').classList.toggle('open') }
+        function go(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); document.getElementById('dropdown').classList.remove('open') }
+        document.addEventListener('click', e => { if (!e.target.closest('nav')) document.getElementById('dropdown').classList.remove('open') });
+        function readImage(file, cb) { if (!file) { cb(null); return } let r = new FileReader(); r.onload = () => cb(r.result); r.readAsDataURL(file) }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])) }
+
+        function renderAll() {
+            renderClients(); renderTools(); renderMemberships(); renderWorkouts();
+            let c = db.clients.length, t = db.tools.length, m = db.memberships.length, a = db.memberships.filter(x => x.status === "Activa").length;
+            ['cStat', 'dashClients', 'rClients'].forEach(id => document.getElementById(id).textContent = c);
+            ['tStat', 'dashTools', 'rTools'].forEach(id => document.getElementById(id).textContent = t);
+            ['mStat', 'dashMemberships'].forEach(id => document.getElementById(id).textContent = m);
+            document.getElementById('rActive').textContent = a;
+            document.getElementById('heroPhoto').src = db.profile; document.getElementById('profilePreview').src = db.profile;
+        }
+        function renderClients() {
+            let q = (document.getElementById('clientSearch').value || '').toLowerCase();
+            let arr = db.clients.filter(x => (x.name + x.phone + x.plan).toLowerCase().includes(q));
+            document.getElementById('clientList').innerHTML = arr.length ? arr.map(x => `<div class="item">
+ <img class="thumb" src="${x.photo || DEFAULT_PHOTO}"><div><h3>${esc(x.name)}</h3><p>📞 ${esc(x.phone || 'Sin teléfono')} · ${esc(x.plan)} · Edad: ${esc(x.age || '—')}</p><p>${esc(x.notes || '')}</p></div>
+ <div class="itemBtns"><button class="btn mini" onclick="editClient('${x.id}')">✏️</button><button class="btn mini danger" onclick="del('clients','${x.id}')">🗑️</button></div></div>`).join('') : '<div class="empty">No hay clientes registrados.</div>';
+        }
+        function renderTools() {
+            document.getElementById('toolList').innerHTML = db.tools.length ? db.tools.map(x => `<div class="item">
+ <img class="thumb" src="${x.photo || DEFAULT_PHOTO}"><div><h3>${esc(x.name)}</h3><p>🏷️ ${esc(x.category || 'Sin categoría')} · Estado: ${esc(x.status)}</p><p>📅 ${esc(x.date || 'Sin fecha')} · ${esc(x.notes || '')}</p></div>
+ <div class="itemBtns"><button class="btn mini" onclick="editTool('${x.id}')">✏️</button><button class="btn mini danger" onclick="del('tools','${x.id}')">🗑️</button></div></div>`).join('') : '<div class="empty">No hay herramientas registradas.</div>';
+        }
+        function renderMemberships() {
+            document.getElementById('memList').innerHTML = db.memberships.length ? db.memberships.map(x => `<div class="item">
+ <div style="width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;font-size:1.5rem">💳</div>
+ <div><h3>${esc(x.client)}</h3><p>${esc(x.plan)} · L ${Number(x.amount || 0).toFixed(2)} · ${esc(x.status)}</p><p>${esc(x.start || '')} → ${esc(x.end || '')}</p></div>
+ <div class="itemBtns"><button class="btn mini danger" onclick="del('memberships','${x.id}')">🗑️</button></div></div>`).join('') : '<div class="empty">No hay membresías registradas.</div>';
+        }
+        function renderWorkouts() {
+            document.getElementById('workList').innerHTML = db.workouts.length ? db.workouts.map(x => `<div class="item">
+ <div style="width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;font-size:1.5rem">🏋️</div>
+ <div><h3>${esc(x.client)} ${x.coach ? '· Entrenador: ' + esc(x.coach) : ''}</h3><p>${esc(x.routine || 'Sin rutina')}</p><p>${esc(x.notes || '')}</p></div>
+ <div class="itemBtns"><button class="btn mini danger" onclick="del('workouts','${x.id}')">🗑️</button></div></div>`).join('') : '<div class="empty">No hay entrenamientos registrados.</div>';
+        }
+        function del(group, id) { if (confirm("¿Eliminar este registro?")) { db[group] = db[group].filter(x => x.id !== id); save() } }
+        function clearClient() { clientForm.reset(); clientId.value = '' }
+        function clearTool() { toolForm.reset(); toolId.value = '' }
+        function clearClients() { if (confirm("¿Borrar todos los clientes?")) { db.clients = []; save() } }
+        clientForm.addEventListener('submit', e => { e.preventDefault(); let id = clientId.value || uid(), old = db.clients.find(x => x.id === id); readImage(clientPhoto.files[0], photo => { db.clients = db.clients.filter(x => x.id !== id); db.clients.push({ id, name: clientName.value, phone: clientPhone.value, age: clientAge.value, plan: clientPlan.value, notes: clientNotes.value, photo: photo || old?.photo || '' }); clearClient(); save() }) });
+        function editClient(id) { let x = db.clients.find(x => x.id === id); clientId.value = x.id; clientName.value = x.name; clientPhone.value = x.phone; clientAge.value = x.age; clientPlan.value = x.plan; clientNotes.value = x.notes; go('clientes') }
+        toolForm.addEventListener('submit', e => { e.preventDefault(); let id = toolId.value || uid(), old = db.tools.find(x => x.id === id); readImage(toolPhoto.files[0], photo => { db.tools = db.tools.filter(x => x.id !== id); db.tools.push({ id, name: toolName.value, category: toolCategory.value, status: toolStatus.value, date: toolDate.value, notes: toolNotes.value, photo: photo || old?.photo || '' }); clearTool(); save() }) });
+        function editTool(id) { let x = db.tools.find(x => x.id === id); toolId.value = x.id; toolName.value = x.name; toolCategory.value = x.category; toolStatus.value = x.status; toolDate.value = x.date; toolNotes.value = x.notes; go('herramientas') }
+        membershipForm.addEventListener('submit', e => { e.preventDefault(); db.memberships.push({ id: uid(), client: memClient.value, plan: memPlan.value, amount: memAmount.value, start: memStart.value, end: memEnd.value, status: memStatus.value }); membershipForm.reset(); save() });
+        workoutForm.addEventListener('submit', e => { e.preventDefault(); db.workouts.push({ id: uid(), client: workClient.value, coach: workCoach.value, routine: workRoutine.value, notes: workNotes.value }); workoutForm.reset(); save() });
+        profileUpload.addEventListener('change', e => readImage(e.target.files[0], p => { if (p) { db.profile = p; save() } }));
+        function resetProfile() { if (confirm("¿Restaurar la foto predeterminada?")) { db.profile = DEFAULT_PHOTO; save() } }
+        function backup() { let blob = new Blob([JSON.stringify(db)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gym3dpro-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast("Respaldo exportado") }
+        function importData(e) { let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = () => { try { db = JSON.parse(r.result); save(); toast("Datos importados") } catch { alert("Archivo no válido") } }; r.readAsText(f) }
+        renderAll();
+    </script>
+</body>
+
+</html>

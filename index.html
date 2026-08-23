@@ -56,7 +56,7 @@
                         <div class="stats">
                             <div class="stat"><b id="cStat">0</b><small>Clientes</small></div>
                             <div class="stat"><b id="mStat">0</b><small>Membresías</small></div>
-                            <div class="stat"><b id="tStat">0</b><small>Equipos</small></div>
+                            <div class="stat"><b id="tStat">0</b><small>Relojes</small></div>
                         </div>
                     </div>
                 </div>
@@ -94,9 +94,8 @@
                     <div><label>Teléfono<input id="clientPhone"></label></div>
                     <div><label>Edad<input id="clientAge" type="number" min="1"></label></div>
                     <div><label>Tipo de membresía<select id="clientPlan">
-                                <option>Mensual</option>
-                                <option>Trimestral</option>
-                                <option>Semestral</option>
+                                <option>Quincenal</option>
+                                <option>Mensual</option>        
                                 <option>Contado</option>
                             </select></label></div>
                     <div class="full"><label>Foto del cliente<input id="clientPhoto" type="file"
@@ -154,9 +153,8 @@
                 <form id="membershipForm">
                     <div><label>Cliente<input id="memClient" required></label></div>
                     <div><label>Plan<select id="memPlan">
+                                <option>Quincenal</option>
                                 <option>Mensual</option>
-                                <option>Dos Pagos</option>
-                                <option>Tres Pagos</option>
                                 <option>Contado</option>
                             </select></label></div>
                     <div><label>Monto<input id="memAmount" type="number" step="0.01"></label></div>
